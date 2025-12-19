@@ -1,0 +1,144 @@
+:root {
+    --primary: #6366f1;
+    --accent: #f43f5e;
+    --glass: rgba(255, 255, 255, 0.8);
+    --text: #1e293b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #0f172a;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden; /* Keep blobs contained */
+}
+
+/* --- THE TALL FIXED BOX --- */
+.compliment-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    
+    /* Strict dimensions to stop the jumping */
+    width: 380px;
+    height: 580px; 
+    
+    border-radius: 40px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.brand-tag {
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.display-area {
+    flex: 1; /* This takes up all available space, keeping the button at bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.emoji-box {
+    font-size: 80px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+}
+
+.compliment-display {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    color: var(--text);
+}
+
+/* --- THE BUTTON --- */
+#generate-btn {
+    width: 100%;
+    padding: 20px;
+    border-radius: 20px;
+    border: none;
+    background: var(--text);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+#generate-btn:hover {
+    transform: scale(1.02);
+    background: var(--primary);
+}
+
+/* --- ANIMATED BLOBS --- */
+.blob-c {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    filter: blur(80px);
+    z-index: 1;
+}
+
+.shape-blob {
+    position: absolute;
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+    background: var(--primary);
+    animation: move 20s infinite alternate;
+}
+
+.one { background: var(--accent); top: 10%; left: 20%; animation-duration: 15s; }
+.two { background: #06b6d4; bottom: 10%; right: 20%; animation-duration: 18s; }
+
+@keyframes move {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 100px) scale(1.5); }
+}
+
+/* --- SPARKLE EFFECT --- */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    pointer-events: none;
+    z-index: 100;
+    animation: fly 0.8s ease-out forwards;
+}
+
+@keyframes fly {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* Text entrance */
+.animate-text {
+    animation: reveal 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@keyframes reveal {
+    0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
